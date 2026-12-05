@@ -44,7 +44,7 @@ On Windows, `compile.bat` is documented in `API/README.md`.
 
 ## Tests
 
-For C changes, `.github/workflows/c-api.yml` runs the actual C compilation with GCC from a full checkout first, then checks the five fail-fast regression scenarios in `API/C/test_compile.sh` automatically. Contributors do not need to run a separate test command for CI. For Fortran changes, `.github/workflows/fortran-api.yml` builds the Fortran API with `gfortran` and runs the five fail-fast regression scenarios in `API/Fortran/test_compile.sh`. Other API languages do not yet have comprehensive automated CI; the JavaScript version (JASALI) and ASALIPY have their own tests. The examples in each `API/<language>` folder remain useful for checking changes.
+For C changes, `.github/workflows/c-api.yml` runs the actual C compilation with GCC from a full checkout first, then checks the five fail-fast regression scenarios in `API/C/test_compile.sh`. It also runs the example, requires a `Mixture molecular weight:` line containing `2.621e+01`, and runs the database generator followed by `git diff --exit-code` to keep the generated headers in sync. Contributors do not need to run a separate test command for CI. For Fortran changes, `.github/workflows/fortran-api.yml` builds the Fortran API with `gfortran`, runs the five fail-fast regression scenarios in `API/Fortran/test_compile.sh`, checks the example's `Mixture molecular weight:` line and its `2.621E+01` value, and checks that regenerated Fortran files match the committed versions. Other API languages do not yet have comprehensive automated CI; the JavaScript version (JASALI) and ASALIPY have their own tests. The examples in each `API/<language>` folder remain useful for checking changes.
 
 What we ask for in a pull request:
 
