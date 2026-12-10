@@ -28,9 +28,11 @@ jobs:
         run: sh ./compile.sh
       - name: Verify fail-fast regressions after compilation
         run: sh API/C/test_compile.sh
-      - name: Run C Example
+      - name: Run C Example and check molecular-weight output
         working-directory: API/C
-        run: ./example
+        run: |
+          set -o pipefail
+          ./example | grep -F 'Mixture molecular weight:' | grep -F '2.621e+01'
       - name: Run Database Generator and Check Sync
         working-directory: API/C
         run: |
