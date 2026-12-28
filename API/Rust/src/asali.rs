@@ -381,7 +381,7 @@ impl Asali{
                 let mut somma: f64 = 0.0;
                 for j in 0..self.nc_ as usize {
                     let mut phi: f64 = (1./(8.0_f64).sqrt())*(1./(1. + self.mw_[i]/self.mw_[j]).sqrt());
-                    phi = phi*(1. + (self.mu_[i]/self.mu_[j]).sqrt()*(self.mw_[j]/self.mw_[j]).powf(1./4.)).powi(2);
+                    phi = phi*(1. + (self.mu_[i]/self.mu_[j]).sqrt()*(self.mw_[j]/self.mw_[i]).powf(1./4.)).powi(2);
                     somma = somma + self.x_[j]*phi;
                 }
                 self.mu_mix_ = self.mu_mix_ + self.x_[i]*self.mu_[i]/somma;
@@ -827,3 +827,27 @@ impl Asali{
 
 }
 
+#[cfg(test)]
+mod tests {
+    use super::Asali;
+
+    // Reference value computed with the C++ API (Asali.cpp) for the same state.
+    #[test]
+    fn mixture_viscosity_uses_wilke_molecular_weight_ratio() {
+        let mut asali_obj = Asali::new();
+        asali_obj.set_temperature(373.15);
+        asali_obj.set_pressure(4.0e5);
+        asali_obj.set_number_of_species(3);
+        asali_obj.set_species_names(vec!["H2".to_string(), "O2".to_string(), "N2".to_string()]);
+        asali_obj.set_mole_fraction(vec![0.1, 0.2, 0.7]);
+
+        let mu = asali_obj.get_mixture_viscosity();
+        let expected = 2.1865320340455471e-05;
+        assert!(
+            ((mu - expected) / expected).abs() < 1e-9,
+            "mixture viscosity {:e} Pa s, expected {:e} Pa s",
+            mu,
+            expected
+        );
+    }
+}
